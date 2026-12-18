@@ -14,7 +14,7 @@
   <a href="#quick-start"><strong>Quick start</strong></a> ·
   <a href="#where-it-reads-from"><strong>Sources</strong></a> ·
   <a href="#use-it-from-an-ai-agent-mcp"><strong>MCP server</strong></a> ·
-  <a href="https://github.com/mihirkavi/luma-discovery"><strong>Sibling: luma-discovery</strong></a> ·
+  <a href="https://github.com/mihirkavi/LumaDiscovery"><strong>Sibling: luma-discovery</strong></a> ·
   <a href="#honest-status"><strong>Status</strong></a>
 </p>
 
@@ -22,7 +22,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0d2b2e?style=flat-square"></a>
   <img alt="TypeScript and MCP" src="https://img.shields.io/badge/TypeScript%20%C2%B7%20MCP-0f7f78?style=flat-square">
   <img alt="Status: v0.1" src="https://img.shields.io/badge/status-v0.1-e8553e?style=flat-square">
-  <a href="https://github.com/mihirkavi/structured-event-feeds/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/mihirkavi/structured-event-feeds/ci.yml?branch=main&style=flat-square&color=0d2b2e&label=CI"></a>
+  <a href="https://github.com/mihirkavi/StructuredEventFeeds/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/mihirkavi/StructuredEventFeeds/ci.yml?branch=main&style=flat-square&color=0d2b2e&label=CI"></a>
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 
 Most of the event web already publishes machine-readable data. Universities, libraries, cities, IEEE and ACM chapters and Meetup groups publish **iCalendar (ICS) feeds**. Meetup and Eventbrite embed **schema.org `Event`** data in their public pages so search engines can read them. The hard part is the details: folded lines, time zones, recurring rules, nested JSON-LD and date-only listings.
 
-**structured-event-feeds handles those details once.** Give it a URL; it detects the format, parses it carefully, filters to your time window and returns the same small *open event record* as [luma-discovery](https://github.com/mihirkavi/luma-discovery). It never signs in and never guesses: a page without structured data returns `format: 'none'`, not invented events.
+**structured-event-feeds handles those details once.** Give it a URL; it detects the format, parses it carefully, filters to your time window and returns the same small *open event record* as [luma-discovery](https://github.com/mihirkavi/LumaDiscovery). It never signs in and never guesses: a page without structured data returns `format: 'none'`, not invented events.
 
 <table>
   <tr>
@@ -70,7 +70,7 @@ Requires Node 22.13+ (or a bundler that compiles TypeScript). The package ships 
 **Try it on any feed or page** (no account, no key):
 
 ```bash
-git clone https://github.com/mihirkavi/structured-event-feeds && cd structured-event-feeds
+git clone https://github.com/mihirkavi/StructuredEventFeeds && cd structured-event-feeds
 npm install
 npx tsx scripts/read.ts https://events.stanford.edu/calendar.ics     # [days], default 7
 ```
@@ -78,7 +78,7 @@ npx tsx scripts/read.ts https://events.stanford.edu/calendar.ics     # [days], d
 **Use it as a library:**
 
 ```bash
-npm install github:mihirkavi/structured-event-feeds
+npm install github:mihirkavi/StructuredEventFeeds
 ```
 
 ```ts

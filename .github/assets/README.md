@@ -12,7 +12,7 @@ Images used by the repository's root `README.md`.
 - **Type:** Bricolage Grotesque at its condensed width for display, JetBrains Mono for code and labels.
 - **Colours:** deep teal `#0d2b2e`, teal `#0f7f78`, tomato `#e8553e`, calendar paper `#f3f0e6` (dark: `#0a2224` background).
 - **Motif:** raw ICS and schema.org JSON-LD syntax feeding one month grid. The snippets illustrate the formats; they are not output from a run.
-- **Family:** a sibling of [luma-discovery](https://github.com/mihirkavi/luma-discovery), which shares the type families with a warm coral palette and a map motif.
+- **Family:** a sibling of [luma-discovery](https://github.com/mihirkavi/LumaDiscovery), which shares the type families with a warm coral palette and a map motif.
 - Badges use the same hex colours.
 
 Notes for agents and contributors:

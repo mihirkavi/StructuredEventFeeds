@@ -7,7 +7,7 @@ export { parseIcs, expandRule } from './ics.js';
 export { extractJsonLdEvents, normalizeJsonLdEvent, providerIdFromUrl } from './jsonld.js';
 export { zonedWallTimeToUtc } from './time.js';
 
-const DEFAULT_USER_AGENT = 'Mozilla/5.0 (compatible; structured-event-feeds/0.1; +https://github.com/mihirkavi/structured-event-feeds)';
+const DEFAULT_USER_AGENT = 'Mozilla/5.0 (compatible; structured-event-feeds/0.1; +https://github.com/mihirkavi/StructuredEventFeeds)';
 const MAX_BYTES = 6 * 1024 * 1024;
 
 export interface FeedClientOptions {
