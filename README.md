@@ -14,14 +14,14 @@
   <a href="#quick-start"><strong>Quick start</strong></a> ·
   <a href="#where-it-reads-from"><strong>Sources</strong></a> ·
   <a href="#use-it-from-an-ai-agent-mcp"><strong>MCP server</strong></a> ·
-  <a href="https://github.com/mihirkavi/LumaDiscovery"><strong>Sibling: luma-discovery</strong></a> ·
+  <a href="#luma-events-near-a-place"><strong>Luma</strong></a> ·
   <a href="#honest-status"><strong>Status</strong></a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0d2b2e?style=flat-square"></a>
   <img alt="TypeScript and MCP" src="https://img.shields.io/badge/TypeScript%20%C2%B7%20MCP-0f7f78?style=flat-square">
-  <img alt="Status: v0.1" src="https://img.shields.io/badge/status-v0.1-e8553e?style=flat-square">
+  <img alt="Status: v0.2" src="https://img.shields.io/badge/status-v0.2-e8553e?style=flat-square">
   <a href="https://github.com/mihirkavi/StructuredEventFeeds/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/mihirkavi/StructuredEventFeeds/ci.yml?branch=main&style=flat-square&color=0d2b2e&label=CI"></a>
 </p>
 
@@ -34,7 +34,7 @@
 
 Most of the event web already publishes machine-readable data. Universities, libraries, cities, IEEE and ACM chapters and Meetup groups publish **iCalendar (ICS) feeds**. Meetup and Eventbrite embed **schema.org `Event`** data in their public pages so search engines can read them. The hard part is the details: folded lines, time zones, recurring rules, nested JSON-LD and date-only listings.
 
-**structured-event-feeds handles those details once.** Give it a URL; it detects the format, parses it carefully, filters to your time window and returns the same small *open event record* as [luma-discovery](https://github.com/mihirkavi/LumaDiscovery). It never signs in and never guesses: a page without structured data returns `format: 'none'`, not invented events.
+**structured-event-feeds handles those details once.** Give it a URL; it detects the format, parses it carefully, filters to your time window and returns a small *open event record*. Luma has no feed for "what's on near here?", so the package also reads Luma's public discovery data into the same record. It never signs in and never guesses: a page without structured data returns `format: 'none'`, not invented events.
 
 <table>
   <tr>
@@ -60,6 +60,7 @@ Most of the event web already publishes machine-readable data. Universities, lib
 | **Meetup** topic and city pages | schema.org JSON-LD on the public `/find/<place>/<topic>/` pages Meetup lists in its sitemap | `sources.meetupFind({ place: 'us--ca--san-jose', topic: 'hiking' })` |
 | **Meetup** groups | each group's public ICS feed | `sources.meetupGroupIcs('sfpython')` |
 | **Eventbrite** | schema.org JSON-LD on public `/d/<place>/<topic>/` browse pages and event pages | `sources.eventbriteSearch({ place: 'ca--san-jose', topic: 'social' })` |
+| **Luma** near a place | the public data lu.ma shows signed-out visitors | `new LumaDiscoveryClient().searchNearby({ latitude, longitude })` |
 | **Luma** calendars | each public calendar's ICS feed | `sources.lumaCalendarIcs('cal-…')` |
 | **Universities, IEEE/ACM chapters, cities, libraries, venues** | any ICS feed, or any page with schema.org events | `'https://events.stanford.edu/calendar.ics'` |
 
@@ -70,7 +71,7 @@ Requires Node 22.13+ (or a bundler that compiles TypeScript). The package ships 
 **Try it on any feed or page** (no account, no key):
 
 ```bash
-git clone https://github.com/mihirkavi/StructuredEventFeeds && cd structured-event-feeds
+git clone https://github.com/mihirkavi/StructuredEventFeeds && cd StructuredEventFeeds
 npm install
 npx tsx scripts/read.ts https://events.stanford.edu/calendar.ics     # [days], default 7
 ```
@@ -95,6 +96,34 @@ console.log(meetup.format, meetup.events.length); // e.g. "jsonld" 19
 
 Already have the content? `parseIcs(text, options)` and `extractJsonLdEvents(html, options)` work on text you fetched yourself.
 
+## Luma events near a place
+
+```ts
+import { LumaDiscoveryClient } from 'structured-event-feeds';
+
+const luma = new LumaDiscoveryClient();
+const { events } = await luma.searchNearby({
+  latitude: 37.3382,
+  longitude: -121.8863,
+  startsAfter: new Date(),
+  startsBefore: new Date(Date.now() + 7 * 86_400_000),
+});
+const detail = await luma.getEvent(events[0].url); // plain-text description and categories
+```
+
+Or try it from the terminal: `npx tsx scripts/nearby.ts 37.7749 -122.4194 3` (latitude, longitude, days ahead).
+
+<p align="center">
+  <img alt="A terminal running scripts/nearby.ts for San Francisco: eight upcoming public Luma events with start time, title, city, price and registration status" src=".github/assets/luma-terminal.png" width="100%">
+  <br><sub>A real run against Luma's public data on 26 October 2026, before this code moved here from luma-discovery.</sub>
+</p>
+
+- **This is not an official Luma API.** It reads the undocumented `api.lu.ma` JSON endpoints behind Luma's public website. They can change or disappear without notice. Keep request volume modest and cache results.
+- **No attendee data.** Guest lists, featured guests and their social handles are dropped. Only the total guest count is kept.
+- **No keyword search.** Luma's public discovery is by place; filter the results yourself.
+
+**Moving from `luma-discovery`?** Install this package and change the import. The class, options and results are the same.
+
 ## Use it from an AI agent (MCP)
 
 ```bash
@@ -106,6 +135,8 @@ npm run mcp   # stdio transport
 | `read_event_feed` | Reads events from any ICS/webcal feed or public page with schema.org `Event` data |
 | `search_meetup` | Reads Meetup's public find page for a place slug and optional topic |
 | `search_eventbrite` | Reads Eventbrite's public browse page for a place slug and topic |
+| `luma_search_nearby` | Public Luma events near a latitude/longitude, optionally between two times, up to 300 results |
+| `luma_get_event` | Public details for one Luma event by `evt-…` id, `lu.ma` URL or slug |
 
 Add it to Claude Code with `claude mcp add structured-event-feeds -- npx tsx /path/to/structured-event-feeds/src/mcp.ts`.
 
@@ -136,7 +167,9 @@ URL ─▶ robots.txt check ─▶ GET (timeout, 6 MB cap) ─▶ ICS?  ─▶ u
 
 ## Honest status
 
-**v0.1.** Verified live on 26 October 2026 (the runs in the screenshot above): 19 Meetup social events, 139 Stanford calendar events and 20 Eventbrite events for the following week. An earlier check on 13 October 2026 found 16, 147 and 20.
+**v0.2** added Luma, moved here from the luma-discovery package. A live check on 30 December 2026 returned events from Meetup, Eventbrite and Luma; the Stanford feed timed out.
+
+**v0.1** was verified live on 26 October 2026 (the runs in the screenshot above): 19 Meetup social events, 139 Stanford calendar events and 20 Eventbrite events for the following week. An earlier check on 13 October 2026 found 16, 147 and 20.
 
 - Site markup can change at any time; sources without structured data return `format: 'none'`.
 - Large university feeds can be slow. One smoke run on 26 October timed out on the Stanford feed before a retry succeeded.
@@ -149,7 +182,7 @@ URL ─▶ robots.txt check ─▶ GET (timeout, 6 MB cap) ─▶ ICS?  ─▶ u
 
 ```bash
 npm test && npm run typecheck
-npm run smoke                              # live: Meetup, Eventbrite, Stanford (counts and titles only)
+npm run smoke                              # live: Meetup, Eventbrite, Stanford, Luma (counts and titles only)
 npx tsx scripts/read.ts <url> [days]       # the demo shown above
 ```
 
@@ -158,9 +191,10 @@ npx tsx scripts/read.ts <url> [days]       # the demo shown above
 | [`src/index.ts`](src/index.ts) | `StructuredFeedClient`, `sources` helpers and polite fetching |
 | [`src/ics.ts`](src/ics.ts) | The iCalendar parser and recurrence expansion |
 | [`src/jsonld.ts`](src/jsonld.ts) | schema.org `Event` extraction from JSON-LD |
+| [`src/luma.ts`](src/luma.ts) | `LumaDiscoveryClient`, normalization and attendee stripping |
 | [`src/time.ts`](src/time.ts) | Wall-clock time to UTC in any IANA zone |
 | [`src/mcp.ts`](src/mcp.ts) | The stdio MCP server |
-| [`scripts/`](scripts) | Live smoke check and the `read` demo |
+| [`scripts/`](scripts) | Live smoke check and the `read` and `nearby` demos |
 
 CI runs the typecheck and tests on every push and pull request.
 

@@ -1,7 +1,6 @@
 /**
- * Open event record (v0). The same shape is produced by the sibling packages
- * `structured-event-feeds` and consumed by Open Media Events, so adapters can be
- * swapped without changing callers.
+ * Open event record (v0). Feeds, web pages and Luma all return this shape, and
+ * Open Media Events consumes it, so sources can be swapped without changing callers.
  */
 export type EventStatus = 'scheduled' | 'cancelled' | 'postponed' | 'rescheduled' | 'unknown';
 export type AttendanceMode = 'in_person' | 'online' | 'hybrid' | 'unknown';

@@ -1,6 +1,6 @@
 # Agent guide: structured-event-feeds
 
-TypeScript reader that turns ICS feeds and schema.org event pages into normalized events. See [`README.md`](README.md).
+TypeScript reader that turns ICS feeds, schema.org event pages and Luma's public discovery data into normalized events. See [`README.md`](README.md).
 
 ## Commands
 
@@ -15,8 +15,8 @@ TypeScript reader that turns ICS feeds and schema.org event pages into normalize
 
 ## Folders
 
-- `scripts/`: Demo reader and live smoke check. These use the network.
-- `src/`: ICS and JSON-LD parsers, time handling and MCP server. This folder ships in the npm package.
-- `test/`: Node tests for both parsers.
+- `scripts/`: Demo readers and live smoke check. These use the network.
+- `src/`: ICS and JSON-LD parsers, Luma client, time handling and MCP server. This folder ships in the npm package.
+- `test/`: Node tests for both parsers and the Luma client.
 
 Each has its own `AGENTS.md`, as do their subfolders.

@@ -1,17 +1,17 @@
 {
   "name": "structured-event-feeds",
-  "version": "0.1.1",
-  "description": "Read public events from iCalendar feeds and schema.org Event data (Meetup, Eventbrite, university and organization calendars), normalized to an open event record. Library plus MCP server.",
+  "version": "0.2.0",
+  "description": "Read public events from iCalendar feeds and schema.org Event data (Meetup, Eventbrite, university and organization calendars), plus Luma events near a place, normalized to an open event record. Library plus MCP server.",
   "license": "MIT",
   "author": "Mihir Kavishwar",
-  "repository": { "type": "git", "url": "git+https://github.com/mihirkavi/structured-event-feeds.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/mihirkavi/StructuredEventFeeds.git" },
   "type": "module",
   "exports": {
     ".": { "types": "./src/index.ts", "default": "./src/index.ts" }
   },
   "bin": { "structured-event-feeds-mcp": "./src/mcp.ts" },
   "files": ["src", "README.md", "LICENSE"],
-  "keywords": ["icalendar", "ics", "schema-org", "json-ld", "meetup", "eventbrite", "events", "event-discovery", "mcp", "model-context-protocol", "ai-agents"],
+  "keywords": ["icalendar", "ics", "schema-org", "json-ld", "meetup", "eventbrite", "luma", "events", "event-discovery", "mcp", "model-context-protocol", "ai-agents"],
   "engines": { "node": ">=22.13.0" },
   "scripts": {
     "mcp": "tsx src/mcp.ts",
